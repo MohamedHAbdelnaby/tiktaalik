@@ -120,11 +120,7 @@ def get_nfl(Q2):
     truth threshold is never passed.
     This routine  is used by the Evolver class.
     '''
-    if(Q2 < pars.mc2):
-        return 3
-    elif(Q2 < pars.mb2):
-        return 4
-    return 5
+    return 3 + sum(1 for m2 in (pars.mc2, pars.mb2) if Q2 >= m2)
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Routines to create evolution matrices
